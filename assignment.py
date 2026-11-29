@@ -3,9 +3,10 @@
 
 # Exercise 1
 Queue = []
-HeadPointer = 0
+HeadPointer = -1
 TailPointer = -1
-# Write code here to fill Queue with 8 elements, all -1
+NumberItems = 0
+# Write code here to fill Queue with 5 elements, all -1
 
 
 def IsEmpty():
@@ -19,7 +20,7 @@ def IsFull():
 
 
 # Exercise 2
-def Enqueue(Item):
+def Enqueue(Data):
     # Write your code here
     pass
 
@@ -42,6 +43,7 @@ def ShowQueue():
 
 
 # Exercise 5
-def Canteen(Commands):
+def Playlist(Songs, Plays):
     # Write your code here
     pass
+
