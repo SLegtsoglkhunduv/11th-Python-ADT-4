@@ -64,12 +64,12 @@ jobs:
           timeout: 2
           max-score: 1
 
-      - name: Ex 2 - Enqueue after Dequeue
-        id: ex2_enqueue_after_dequeue
+      - name: Ex 2 - Enqueue wraps around
+        id: ex2_enqueue_wraps
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 2 - Enqueue after Dequeue
-          command: pytest test_assignment.py::test2_enqueue_after_dequeue
+          test-name: Ex 2 - Enqueue wraps around
+          command: pytest test_assignment.py::test2_enqueue_wraps
           timeout: 2
           max-score: 1
 
@@ -82,12 +82,12 @@ jobs:
           timeout: 2
           max-score: 1
 
-      - name: Ex 2 - Uses TailPointer
-        id: ex2_uses_tail_pointer
+      - name: Ex 2 - Uses pointers
+        id: ex2_uses_pointers
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 2 - Uses TailPointer
-          command: pytest test_assignment.py::test2_uses_tail_pointer
+          test-name: Ex 2 - Uses pointers
+          command: pytest test_assignment.py::test2_uses_pointers
           timeout: 2
           max-score: 1
 
@@ -100,21 +100,30 @@ jobs:
           timeout: 2
           max-score: 1
 
+      - name: Ex 3 - Dequeue wraps around
+        id: ex3_dequeue_wraps
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 3 - Dequeue wraps around
+          command: pytest test_assignment.py::test3_dequeue_wraps
+          timeout: 2
+          max-score: 1
+
+      - name: Ex 3 - Last item resets pointers
+        id: ex3_dequeue_last_item_resets
+        uses: classroom-resources/autograding-command-grader@v1
+        with:
+          test-name: Ex 3 - Last item resets pointers
+          command: pytest test_assignment.py::test3_dequeue_last_item_resets
+          timeout: 2
+          max-score: 1
+
       - name: Ex 3 - Dequeue when empty
         id: ex3_dequeue_when_empty
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: Ex 3 - Dequeue when empty
           command: pytest test_assignment.py::test3_dequeue_when_empty
-          timeout: 2
-          max-score: 1
-
-      - name: Ex 3 - Uses HeadPointer
-        id: ex3_uses_head_pointer
-        uses: classroom-resources/autograding-command-grader@v1
-        with:
-          test-name: Ex 3 - Uses HeadPointer
-          command: pytest test_assignment.py::test3_uses_head_pointer
           timeout: 2
           max-score: 1
 
@@ -136,47 +145,47 @@ jobs:
           timeout: 2
           max-score: 1
 
-      - name: Ex 4 - ShowQueue ignores old items
-        id: ex4_show_ignores_old_items
+      - name: Ex 4 - ShowQueue wraps around
+        id: ex4_show_queue_wraps
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 4 - ShowQueue ignores old items
-          command: pytest test_assignment.py::test4_show_ignores_old_items
+          test-name: Ex 4 - ShowQueue wraps around
+          command: pytest test_assignment.py::test4_show_queue_wraps
           timeout: 2
           max-score: 1
 
-      - name: Ex 5 - Canteen
-        id: ex5_canteen
+      - name: Ex 5 - Playlist
+        id: ex5_playlist
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 5 - Canteen
-          command: pytest test_assignment.py::test5_canteen
+          test-name: Ex 5 - Playlist
+          command: pytest test_assignment.py::test5_playlist
           timeout: 2
           max-score: 1
 
-      - name: Ex 5 - Canteen queue full
+      - name: Ex 5 - Playlist queue full
         id: ex5_queue_full
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 5 - Canteen queue full
+          test-name: Ex 5 - Playlist queue full
           command: pytest test_assignment.py::test5_queue_full
           timeout: 2
           max-score: 1
 
-      - name: Ex 5 - Canteen starts empty
+      - name: Ex 5 - Playlist starts empty
         id: ex5_starts_with_empty_queue
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 5 - Canteen starts empty
+          test-name: Ex 5 - Playlist starts empty
           command: pytest test_assignment.py::test5_starts_with_empty_queue
           timeout: 2
           max-score: 1
 
-      - name: Ex 5 - Canteen uses the queue
+      - name: Ex 5 - Playlist uses the queue
         id: ex5_uses_the_queue
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Ex 5 - Canteen uses the queue
+          test-name: Ex 5 - Playlist uses the queue
           command: pytest test_assignment.py::test5_uses_the_queue
           timeout: 2
           max-score: 1
@@ -188,18 +197,19 @@ jobs:
           EX1_IS_EMPTY_RESULTS: "${{ steps.ex1_is_empty.outputs.result }}"
           EX1_IS_FULL_RESULTS: "${{ steps.ex1_is_full.outputs.result }}"
           EX2_ENQUEUE_RESULTS: "${{ steps.ex2_enqueue.outputs.result }}"
-          EX2_ENQUEUE_AFTER_DEQUEUE_RESULTS: "${{ steps.ex2_enqueue_after_dequeue.outputs.result }}"
+          EX2_ENQUEUE_WRAPS_RESULTS: "${{ steps.ex2_enqueue_wraps.outputs.result }}"
           EX2_ENQUEUE_WHEN_FULL_RESULTS: "${{ steps.ex2_enqueue_when_full.outputs.result }}"
-          EX2_USES_TAIL_POINTER_RESULTS: "${{ steps.ex2_uses_tail_pointer.outputs.result }}"
+          EX2_USES_POINTERS_RESULTS: "${{ steps.ex2_uses_pointers.outputs.result }}"
           EX3_DEQUEUE_RESULTS: "${{ steps.ex3_dequeue.outputs.result }}"
+          EX3_DEQUEUE_WRAPS_RESULTS: "${{ steps.ex3_dequeue_wraps.outputs.result }}"
+          EX3_DEQUEUE_LAST_ITEM_RESETS_RESULTS: "${{ steps.ex3_dequeue_last_item_resets.outputs.result }}"
           EX3_DEQUEUE_WHEN_EMPTY_RESULTS: "${{ steps.ex3_dequeue_when_empty.outputs.result }}"
-          EX3_USES_HEAD_POINTER_RESULTS: "${{ steps.ex3_uses_head_pointer.outputs.result }}"
           EX4_PEEK_RESULTS: "${{ steps.ex4_peek.outputs.result }}"
           EX4_SHOW_QUEUE_RESULTS: "${{ steps.ex4_show_queue.outputs.result }}"
-          EX4_SHOW_IGNORES_OLD_ITEMS_RESULTS: "${{ steps.ex4_show_ignores_old_items.outputs.result }}"
-          EX5_CANTEEN_RESULTS: "${{ steps.ex5_canteen.outputs.result }}"
+          EX4_SHOW_QUEUE_WRAPS_RESULTS: "${{ steps.ex4_show_queue_wraps.outputs.result }}"
+          EX5_PLAYLIST_RESULTS: "${{ steps.ex5_playlist.outputs.result }}"
           EX5_QUEUE_FULL_RESULTS: "${{ steps.ex5_queue_full.outputs.result }}"
           EX5_STARTS_WITH_EMPTY_QUEUE_RESULTS: "${{ steps.ex5_starts_with_empty_queue.outputs.result }}"
           EX5_USES_THE_QUEUE_RESULTS: "${{ steps.ex5_uses_the_queue.outputs.result }}"
         with:
-          runners: ex1_initial_queue,ex1_is_empty,ex1_is_full,ex2_enqueue,ex2_enqueue_after_dequeue,ex2_enqueue_when_full,ex2_uses_tail_pointer,ex3_dequeue,ex3_dequeue_when_empty,ex3_uses_head_pointer,ex4_peek,ex4_show_queue,ex4_show_ignores_old_items,ex5_canteen,ex5_queue_full,ex5_starts_with_empty_queue,ex5_uses_the_queue
+          runners: ex1_initial_queue,ex1_is_empty,ex1_is_full,ex2_enqueue,ex2_enqueue_wraps,ex2_enqueue_when_full,ex2_uses_pointers,ex3_dequeue,ex3_dequeue_wraps,ex3_dequeue_last_item_resets,ex3_dequeue_when_empty,ex4_peek,ex4_show_queue,ex4_show_queue_wraps,ex5_playlist,ex5_queue_full,ex5_starts_with_empty_queue,ex5_uses_the_queue
